@@ -10,6 +10,8 @@ import {
   ChevronDown,
   RotateCcw,
   BadgeAlert,
+  Sun,
+  Moon,
 } from "lucide-react";
 import {
   BarChart,
@@ -65,7 +67,7 @@ const statusData = [
   { name: "Delivered", value: 1, color: "hsl(var(--chart-6))" },
 ];
 
-export default function Dashboard() {
+export default function Dashboard({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
   return (
     <div className="flex h-screen bg-background text-foreground overflow-hidden font-sans">
       {/* Sidebar */}
@@ -103,8 +105,13 @@ export default function Dashboard() {
             <h1 className="text-xl font-semibold">Dashboard</h1>
             <p className="text-xs text-muted-foreground">Welcome back! Here's what's happening with ezhalha.</p>
           </div>
-          <button className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground transition-colors">
-            <Settings size={20} />
+          <button
+            data-testid="button-theme-toggle"
+            onClick={onToggleTheme}
+            className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground transition-colors border border-border"
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
         </header>
 

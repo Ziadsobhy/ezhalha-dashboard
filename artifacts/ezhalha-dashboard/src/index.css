@@ -67,17 +67,77 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root, .dark {
-  --background: 0 0% 6%; /* #0f0f0f */
+/* Light mode (default) */
+:root {
+  --background: 0 0% 97%;
+  --foreground: 0 0% 9%;
+  --border: 0 0% 88%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+  --card-border: 0 0% 88%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 0 0% 30%;
+  --sidebar-border: 0 0% 88%;
+  --sidebar-primary: 25 95% 53%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 94%;
+  --sidebar-accent-foreground: 0 0% 9%;
+  --sidebar-ring: 25 95% 53%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  --popover-border: 0 0% 88%;
+  --primary: 25 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 94%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 0% 94%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 0 0% 88%;
+  --ring: 25 95% 53%;
+
+  --chart-1: 25 95% 53%;
+  --chart-2: 45 93% 47%;
+  --chart-3: 221 83% 53%;
+  --chart-4: 142 71% 45%;
+  --chart-5: 199 89% 48%;
+  --chart-6: 346 87% 60%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: .5rem;
+
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .06);
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+/* Dark mode */
+.dark {
+  --background: 0 0% 6%;
   --foreground: 0 0% 98%;
   --border: 0 0% 15%;
-  --card: 0 0% 9%; /* slightly lighter than bg */
+  --card: 0 0% 9%;
   --card-foreground: 0 0% 98%;
   --card-border: 0 0% 15%;
   --sidebar: 0 0% 9%;
   --sidebar-foreground: 0 0% 80%;
   --sidebar-border: 0 0% 15%;
-  --sidebar-primary: 25 95% 53%; /* #f97316 */
+  --sidebar-primary: 25 95% 53%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 0 0% 15%;
   --sidebar-accent-foreground: 0 0% 98%;
@@ -97,25 +157,20 @@
   --destructive-foreground: 0 0% 98%;
   --input: 0 0% 15%;
   --ring: 25 95% 53%;
-  
-  --chart-1: 25 95% 53%; /* orange */
-  --chart-2: 45 93% 47%; /* yellow */
-  --chart-3: 221 83% 53%; /* blue */
-  --chart-4: 142 71% 45%; /* green */
-  --chart-5: 199 89% 48%; /* cyan */
-  --chart-6: 346 87% 60%; /* pink */
 
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: .5rem;
+  --chart-1: 25 95% 53%;
+  --chart-2: 45 93% 47%;
+  --chart-3: 221 83% 53%;
+  --chart-4: 142 71% 45%;
+  --chart-5: 199 89% 48%;
+  --chart-6: 346 87% 60%;
 
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
   --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
-  
+
   --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-accent-border: hsl(var(--sidebar-accent));
   --primary-border: hsl(var(--primary));
