@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Search } from "lucide-react";
 import { useLocation } from "wouter";
 
 export function Layout({ children, isDark, onToggleTheme }: { children: ReactNode; isDark: boolean; onToggleTheme: () => void }) {
@@ -29,14 +29,25 @@ export function Layout({ children, isDark, onToggleTheme }: { children: ReactNod
             <h1 className="text-xl font-semibold tracking-tight">{headerInfo.title}</h1>
             <p className="text-xs text-muted-foreground">{headerInfo.sub}</p>
           </div>
-          <button
-            data-testid="button-theme-toggle"
-            onClick={onToggleTheme}
-            className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground transition-colors border border-border"
-            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <div className="relative hidden md:block">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search..."
+                className="h-9 w-56 rounded-md border border-border bg-muted/50 pl-9 pr-4 text-sm outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all"
+              />
+            </div>
+            <div className="w-px h-5 bg-border" />
+            <button
+              data-testid="button-theme-toggle"
+              onClick={onToggleTheme}
+              className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-accent text-muted-foreground hover:text-foreground transition-colors border border-border"
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
         </header>
         <main className="flex-1 overflow-y-auto bg-muted/20">
           {children}

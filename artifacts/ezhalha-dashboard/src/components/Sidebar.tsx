@@ -13,9 +13,10 @@ import {
   ChevronRight,
   Circle
 } from "lucide-react";
-import logoPath from "@assets/WhatsApp_Image_2026-06-06_at_10.42.01_PM_1780817884189.jpeg";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { motion, AnimatePresence } from "framer-motion";
+
+const logoPath = "/logo.png";
 
 export function Sidebar() {
   const [location] = useLocation();
@@ -24,7 +25,7 @@ export function Sidebar() {
     <aside className="w-[260px] shrink-0 border-r border-border bg-sidebar flex flex-col justify-between hidden md:flex h-full">
       <div className="flex flex-col flex-1 overflow-hidden">
         <div className="p-4 h-16 flex items-center mb-2 shrink-0">
-          <img src={logoPath} alt="Ezhalha" className="h-8 object-contain rounded-sm" />
+          <img src={logoPath} alt="Ezhalha" className="h-10 object-contain" style={{ mixBlendMode: 'normal', background: 'transparent' }} />
         </div>
         <nav className="space-y-1.5 px-3 overflow-y-auto flex-1 pb-4">
           <NavItem icon={<LayoutDashboard size={18} />} label="Dashboard" href="/" active={location === "/"} />

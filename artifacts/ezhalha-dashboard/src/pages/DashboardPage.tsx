@@ -84,10 +84,10 @@ const statusData = [
 
 // Colors that match the donut chart segments exactly
 const performanceMetrics = [
-  { label: "Payment Pending", value: 16, color: "hsl(var(--chart-1))", bg: "hsl(var(--chart-1) / 0.1)", pct: "↑ 12%", up: true },
-  { label: "Delivered",       value: 1,  color: "hsl(var(--chart-6))", bg: "hsl(var(--chart-6) / 0.1)", pct: "↑ 5%",  up: true },
-  { label: "In Transit",      value: 1,  color: "hsl(var(--chart-5))", bg: "hsl(var(--chart-5) / 0.1)", pct: "↓ 2%",  up: false },
-  { label: "Total Revenue",   value: null, display: "﷼124k", color: "hsl(var(--chart-4))", bg: "hsl(var(--chart-4) / 0.1)", pct: "↑ 24%", up: true },
+  { label: "Total Shipments", value: 32,   color: "hsl(var(--chart-1))", bg: "hsl(var(--chart-1) / 0.1)", pct: "↑ 12%", up: true },
+  { label: "Delivered",       value: 1,    color: "hsl(var(--chart-6))", bg: "hsl(var(--chart-6) / 0.1)", pct: "↑ 5%",  up: true },
+  { label: "In Transit",      value: 1,    color: "hsl(var(--chart-5))", bg: "hsl(var(--chart-5) / 0.1)", pct: "↓ 2%",  up: false },
+  { label: "Total Revenue",   value: null, display: "124,433", color: "hsl(var(--chart-4))", bg: "hsl(var(--chart-4) / 0.1)", pct: "↑ 24%", up: true, isCurrency: true },
 ];
 
 const getStatusColor = (color: string) => {
@@ -223,7 +223,7 @@ export default function DashboardPage() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} tickFormatter={(v) => `﷼${(v/1000).toFixed(0)}k`} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 14, fontWeight: 600, fill: 'hsl(var(--foreground))' }} tickFormatter={(v) => v === 0 ? "0" : `${(v/1000).toFixed(0)}k`} label={{ value: "SAR", position: "insideTopLeft", offset: 8, fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} />
                 <RechartsTooltip cursor={{ stroke: 'hsl(var(--border))' }} contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} formatter={(value: number) => [`﷼${value.toLocaleString()}`, 'Revenue']} />
                 <Area type="monotone" dataKey="revenue" stroke="hsl(var(--primary))" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
               </AreaChart>
@@ -267,7 +267,10 @@ export default function DashboardPage() {
                           {shipment.status}
                         </span>
                       </td>
-                      <td className="py-3 px-2 text-right font-medium">{shipment.amount}</td>
+                      <td className="py-3 px-2 text-right font-medium">
+                        <span className="text-[10px] text-muted-foreground align-top leading-none mr-0.5">SAR</span>
+                        <span>{shipment.amount.replace("﷼", "")}</span>
+                      </td>
                     </tr>
                   );
                 })}
@@ -318,8 +321,15 @@ export default function DashboardPage() {
                     {m.pct}
                   </span>
                 </div>
-                <div className="text-3xl font-bold" style={{ color: m.color }}>
-                  {m.display ?? m.value}
+                <div className="font-bold leading-none" style={{ color: m.color }}>
+                  {m.isCurrency ? (
+                    <>
+                      <span className="text-2xl">{m.display}</span>
+                      <span className="text-[11px] font-semibold text-muted-foreground ml-1 block mt-1">SAR</span>
+                    </>
+                  ) : (
+                    <span className="text-3xl">{m.display ?? m.value}</span>
+                  )}
                 </div>
               </div>
             ))}
