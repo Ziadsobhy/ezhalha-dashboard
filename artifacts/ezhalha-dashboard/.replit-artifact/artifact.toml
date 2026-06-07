@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Ezhalha Dashboard"
+version = "1.0.0"
+id = "artifacts/ezhalha-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20289
+
+[services.development]
+run = "pnpm --filter @workspace/ezhalha-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ezhalha-dashboard", "run", "build" ]
+publicDir = "artifacts/ezhalha-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20289"
+BASE_PATH = "/"
